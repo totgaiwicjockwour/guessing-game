@@ -1,0 +1,43 @@
+import random
+
+def play_game(max_number):
+    number = random.randint(1, max_number)
+    attempts = 0
+    max_attempts = 7
+
+    print(f"\nGuess the number between 1 and {max_number}")
+
+    while attempts < max_attempts:
+        try:
+            guess = int(input("Enter your guess: "))
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+            continue
+
+        attempts += 1
+
+        if guess > number:
+            print("Too high")
+        elif guess < number:
+            print("Too low")
+        else:
+            print(f"Correct! You guessed in {attempts} attempts.")
+            return True
+
+    print(f"Game Over! The correct number was {number}")
+    return False
+
+
+range_max = 100
+
+while True:
+    win = play_game(range_max)
+
+    if win:
+        range_max += 50
+        print("Level up! The range has increased.")
+
+    choice = input("Do you want to play again? (yes/no): ").lower()
+    if choice != "yes":
+        print("Thanks for playing!")
+        break
